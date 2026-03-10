@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="/src/styles.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrimCleanup | System Optimizer</title>
+  <script type="module" src="/src/main.ts" defer></script>
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div class="logo-container">
+      <div class="logo-icon"></div>
+      <span class="logo-text">BrimCleanup</span>
+    </div>
+
+    <nav class="nav-links">
+      <div class="nav-item active" id="nav-dashboard">
+        <span>🏠</span> Dashboard
+      </div>
+      <div class="nav-item" id="nav-software">
+        <span>📦</span> Software
+      </div>
+      <div class="nav-item" id="nav-storage">
+        <span>💾</span> Storage
+      </div>
+      <div class="nav-item" id="nav-vault">
+        <span>🔒</span> Secure Vault
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main-view animate-fade" id="dashboard-view">
+    <header class="header">
+      <h1>Dashboard Overview</h1>
+      <p>System status and rapid scan results</p>
+    </header>
+
+    <div class="dashboard-grid">
+      <div class="card">
+        <h3>📦 Software Inventory</h3>
+        <div class="stat-value" id="software-count">--</div>
+        <div class="stat-desc">Installed applications detected</div>
+        <button class="btn btn-outline" style="margin-top: 1rem;" id="btn-scan-software">Scan System</button>
+      </div>
+
+      <div class="card">
+        <h3>💾 Storage Health</h3>
+        <div class="stat-value" id="storage-health">--</div>
+        <div class="stat-desc">Primary drive health assessment</div>
+        <div class="progress-container">
+          <div class="progress-bar" id="drive-progress"></div>
+        </div>
+        <div class="stat-desc" id="drive-space">-- GB free of -- GB</div>
+      </div>
+
+      <div class="card">
+        <h3>🧹 Maintenance</h3>
+        <div class="stat-value" id="cleanup-size">0 MB</div>
+        <div class="stat-desc">Cleanable junk discovered</div>
+        <button class="btn btn-outline" style="margin-top: 1rem;" id="btn-analyze-cleanup">Analyze Junk</button>
+        <button class="btn" style="margin-top: 1rem; display: none;" id="btn-run-cleanup">Quick Clean</button>
+      </div>
+
+      <div class="card">
+        <h3>⚡ Performance</h3>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem;">
+          <span>CPU Usage</span>
+          <span id="cpu-usage">--%</span>
+        </div>
+        <div class="progress-container" style="margin-bottom: 1.5rem;">
+          <div class="progress-bar" id="cpu-progress"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem;">
+          <span>RAM Utilization</span>
+          <span id="ram-usage">-- / -- GB</span>
+        </div>
+        <div class="progress-container">
+          <div class="progress-bar" id="ram-progress"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 2rem;">
+      <h3>🚀 System Intelligence</h3>
+      <div id="status-display" style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
+        Ready to perform a deep system analysis.
+      </div>
+
+      <div id="results-table-container" style="display: none;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Program Name</th>
+              <th>Version</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="software-list-body">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Other views can be added here or handled dynamically via main.ts -->
+</body>
+
+</html>
